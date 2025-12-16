@@ -1,47 +1,107 @@
-# MQTT IoT Dashboard 📡📊
+# MQTT IoT Dashboard
 
-Proyecto de IoT que integra un **ESP32**, **MQTT (Mosquitto)** y un **servidor web en Python (Flask)** para visualizar datos en tiempo real.
+This project implements a complete **IoT system** using an **ESP32**, **MQTT (Mosquitto broker)**, and a **Python-based web server (Flask)** to collect, store, and visualize sensor data in real time.
 
-## 🧩 Arquitectura
-ESP32 → MQTT Broker → Python (Subscriber) → Web Dashboard
+The system reads an analog signal from a potentiometer connected to the ESP32, publishes the data via MQTT, logs it on a server, and displays it through a web dashboard.
 
-## 📁 Estructura del proyecto
+---
+
+## 🧩 System Architecture
+
+ESP32 → MQTT Broker → Python MQTT Client → Web Dashboard
+
+---
+
+## 📁 Project Structure
+
+```
 mqtt-iot-dashboard/
 │
 ├── broker/
-│ ├── main.py # Cliente MQTT que guarda datos
-│ ├── web_server.py # Servidor web (Flask)
-│ ├── requirements.txt
+│ ├── main.py # MQTT subscriber and data logger
+│ ├── web_server.py # Flask web server for data visualization
+│ ├── requirements.txt # Python dependencies
 │ └── templates/
-│ └── index.html
+│ └── index.html # Web dashboard
 │
 ├── esp32/
-│ ├── src/main.cpp # Código ESP32
+│ ├── src/main.cpp # ESP32 firmware (PlatformIO)
 │ └── platformio.ini
 │
+├── .gitignore
 └── README.md
+```
 
+---
 
-## ⚙️ Requisitos
-- Python 3.10+
+## ⚙️ Requirements
+
+### Software
+- Python 3.10 or higher
 - Mosquitto MQTT Broker
-- ESP32
 - PlatformIO
-- MQTTX (opcional para pruebas)
+- Flask
+- paho-mqtt
+- matplotlib
 
-## 🚀 Ejecución
+### Hardware
+- ESP32 development board
+- Potentiometer
+- USB cable
+- WiFi network
 
-### 1️⃣ Broker MQTT
+---
+
+## 🚀 How to Run the Project
+
+### 1️⃣ Start the MQTT Broker
 ```bash
 mosquitto
+```
 
-
-2️⃣ Cliente MQTT (Python)
+### 2️⃣ Run the MQTT Client (Data Logger)
+```bash
 cd broker
 python main.py
+```
+This script subscribes to the MQTT topic and stores incoming data in a log file.
 
-
-3️⃣ Servidor Web
+### 3️⃣ Start the Web Server
+```bash
 python web_server.py
+```
+Open your browser and go to:
 
-Abrir en navegador:
+```
+http://localhost:5000
+```
+
+### 4️⃣ Upload Code to ESP32
+- Configure the MQTT broker IP address
+- Build and upload the firmware using PlatformIO
+- Rotate the potentiometer to change the transmitted value
+
+---
+
+## 📊 Features
+- Real-time sensor data acquisition
+- MQTT communication
+- Data logging with timestamps
+- Web-based data visualization
+- Modular and scalable architecture
+
+---
+
+## 🧠 Educational Purpose
+This project was developed as part of the Embedded Systems course and demonstrates:
+
+- IoT communication protocols
+- Embedded programming with ESP32
+- Client-server architecture
+- Data visualization with Python
+
+---
+
+## 👨‍💻 Author
+Academic Project – Embedded Systems  
+Universidad Autónoma de Querétaro (UAQ)
