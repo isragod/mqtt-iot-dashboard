@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<!-- This is the HTML document type declaration, specifying HTML5 -->
+<html lang="es">
+<!-- The root element of the HTML document, with language set to Spanish -->
+<head>
+    <!-- The head section contains meta information about the document -->
+    <meta charset="UTF-8">
+    <!-- Specifies the character encoding for the document as UTF-8 -->
+    <title>MQTT Tiempo Real</title>
+    <!-- The title of the webpage, displayed in the browser tab -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Includes the Chart.js library from a CDN for creating charts -->
+</head>
+<body>
+<!-- The body section contains the visible content of the webpage -->
+
+<h1>Datos MQTT en Tiempo Real</h1>
+<!-- A heading displaying the title of the page -->
+
+<canvas id="mqttChart" width="800" height="400"></canvas>
+<!-- A canvas element where the Chart.js chart will be rendered, with specified width and height -->
+
+<script>
+<!-- The script section contains JavaScript code for interactivity -->
+const ctx = document.getElementById('mqttChart').getContext('2d');
+// Get the 2D rendering context of the canvas element for drawing the chart
+
+const chart = new Chart(ctx, {
+    // Create a new Chart.js chart instance
+    type: 'line',
+    // Specify the chart type as a line chart
+    data: {
+        // Define the data for the chart
+        labels: [],
+        // Array to hold timestamp labels for the x-axis
+        datasets: [{
+            // Array of datasets, here only one for MQTT values
+            label: 'Valor MQTT',
+            // Label for the dataset displayed in the legend
+            data: [],
+            // Array to hold the data points for the chart
+            borderColor: 'blue',
+            // Color of the line border
+            borderWidth: 2,
+            // Width of the line border
+            fill: false
+            // Do not fill the area under the line
+        }]
+    },
+    options: {
+        // Configuration options for the chart
+        animation: false,
+        // Disable animations for real-time updates
+        scales: {
+            // Configure the axes
+            x: { display: true },
+            // Display the x-axis
+            y: { beginAtZero: true }
+            // Start the y-axis at zero
+        }
+    }
+});
+
+async function updateChart() {
+    // Asynchronous function to fetch data and update the chart
+    const response = await fetch('/data');
+    // Fetch data from the '/data' endpoint
+    const data = await response.json();
+    // Parse the response as JSON
+
+    chart.data.labels = data.timestamps;
+    // Update the chart labels with timestamps from the data
+    chart.data.datasets[0].data = data.values;
+    // Update the chart data with values from the data
+    chart.update();
+    // Refresh the chart to display the new data
+}
+
+// Update the chart every 1 second
+setInterval(updateChart, 1000);
+// Call updateChart every 1000 milliseconds (1 second)
+updateChart();
+// Call updateChart immediately to load initial data
+</script>
+</body>
+</html>
+
+</body>
+</html>
